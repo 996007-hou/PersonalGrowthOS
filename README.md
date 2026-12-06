@@ -1,5 +1,15 @@
 # PersonalGrowthOS
 
+PersonalGrowthOS is a local-first learning planner that brings together class schedules, study goals, daily plans, and progress logs. It runs locally with Vue, FastAPI, and SQLite. This repository is the public showcase for an existing project.
+
+## Planned Grok integration
+
+I’d like to use the Grok API to turn selected study logs into a weekly review and propose catch-up sessions that fit the learner’s available time. The app would let the learner review and edit the suggestions before adding them to the schedule.
+
+The [sample prompt](#可以在-grok-chat-试跑的示例) can be tried in Grok Chat today with fictional data. It asks Grok to turn a missed SQL exercise and two 30-minute openings into a plan to review JOINs and catch up on the exercise. The in-app API integration is planned.
+
+## 项目介绍
+
 PersonalGrowthOS 是一款面向个人学习与成长的本地应用。它把目标、课表、日计划和成长记录放在一起，帮助你根据实际进度调整下一步行动。
 
 - 将学习目标拆成可执行的任务，结合课表安排每天的学习时间。
