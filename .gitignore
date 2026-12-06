@@ -1,0 +1,46 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node and generated output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local data and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.sqlite*
+*.db
+data/
+backups/
+logs/
+.tools/
+.runtime/
+private-archives/
+
+# Live supervision state; kept outside commits so last_git_commit stays current.
+/development-status.json
+/.development-status.*.tmp
+
+# Editors and OS
+.idea/
+.DS_Store
+Thumbs.db
+
+# Scoped Windows desktop build outputs
+desktop/src-tauri/target/
+desktop/src-tauri/backend-runtime/
+.venv-desktop-build/
+
+# User excluded video and voice media from GitHub sync on 2026-10-26.
+/output/video/
+/output/audio/

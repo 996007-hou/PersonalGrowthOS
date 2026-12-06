@@ -1,0 +1,36 @@
+{
+  "source_id": null,
+  "origin_key": "demo-study-week",
+  "name": "示例学习周",
+  "kind": "course",
+  "enabled": true,
+  "from_date": "2026-01-05",
+  "until_date": "2026-06-28",
+  "requires_coverage": true,
+  "origin": "demo",
+  "notes": [
+    "虚构演示数据"
+  ],
+  "rules": [
+    {
+      "rule_key": "demo-study-session",
+      "title": "项目学习",
+      "days": [
+        1,
+        3
+      ],
+      "start": 1140,
+      "end": 1200,
+      "from_date": "2026-01-05",
+      "until_date": "2026-06-28",
+      "interval": 1,
+      "active": true,
+      "excluded_dates": [],
+      "teacher": "",
+      "location": "",
+      "week_label": "",
+      "periods": [],
+      "review_notes": []
+    }
+  ]
+}

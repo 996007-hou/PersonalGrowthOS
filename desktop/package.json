@@ -1,0 +1,14 @@
+{
+  "name": "personal-growth-os-desktop",
+  "private": true,
+  "version": "0.2.2",
+  "description": "Tauri 2 shell for PersonalGrowthOS: supervises the frozen Python sidecar and hosts the trusted loopback origin.",
+  "scripts": {
+    "tauri": "tauri",
+    "check": "tauri build --no-bundle --debug",
+    "portable": "tauri build --no-bundle"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

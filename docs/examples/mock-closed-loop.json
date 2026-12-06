@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "data_type": "synthetic-specification-fixture",
+  "timezone": "Asia/Shanghai",
+  "scenario_id": "blender-first-loop",
+  "description": "预期输入输出，尚未由业务实现执行；短 ID 是样例标识。",
+  "goal": {
+    "title": "完成 Blender 头发建模练习",
+    "deadline": "2026-10-14",
+    "success_criteria": "完成练习并由用户检查成果",
+    "initial_revision": 0
+  },
+  "tasks": [
+    {"task_key": "curves", "title": "练习曲线", "estimated_minutes": 30, "priority": 1, "depends_on": []},
+    {"task_key": "hair", "title": "头发建模练习", "estimated_minutes": 90, "priority": 1, "depends_on": ["curves"]},
+    {"task_key": "review", "title": "检查练习成果", "estimated_minutes": 30, "priority": 2, "depends_on": ["hair"]}
+  ],
+  "availability_days": [
+    {"local_date": "2026-10-12", "available_minutes": 60},
+    {"local_date": "2026-10-13", "available_minutes": 45},
+    {"local_date": "2026-10-14", "available_minutes": 60}
+  ],
+  "initial_plan": {
+    "status": "feasible",
+    "allocations": [
+      {"task_key": "curves", "local_date": "2026-10-12", "planned_minutes": 30, "order": 1},
+      {"task_key": "hair", "local_date": "2026-10-12", "planned_minutes": 30, "order": 2},
+      {"task_key": "hair", "local_date": "2026-10-13", "planned_minutes": 45, "order": 1},
+      {"task_key": "hair", "local_date": "2026-10-14", "planned_minutes": 15, "order": 1},
+      {"task_key": "review", "local_date": "2026-10-14", "planned_minutes": 30, "order": 2}
+    ],
+    "expected": {"required_minutes": 150, "available_minutes": 165, "scheduled_minutes": 150}
+  },
+  "record_example": {
+    "text": "今天做了两小时头发建模，曲线还没弄好",
+    "candidate_facts": [{"task_key": "hair", "duration_minutes": 120, "statement": "投入两小时头发建模"}],
+    "candidate_task_changes": [],
+    "expected_after_confirmation": {"actual_minutes": 120, "completed_tasks": 0, "stage_accepted": false, "remaining_minutes_estimate": 150}
+  },
+  "recovery_case": {
+    "available_minutes_per_day": 30,
+    "dates": ["2026-10-12", "2026-10-13", "2026-10-14"],
+    "expected": {"status": "infeasible", "reason": "INSUFFICIENT_CAPACITY", "required_minutes": 150, "available_minutes": 90, "deficit_minutes": 60, "automatic_deadline_change": false}
+  },
+  "extension_option": {
+    "requires_user_confirmation": true,
+    "proposed_deadline": "2026-10-16",
+    "availability_days": [
+      {"local_date": "2026-10-12", "available_minutes": 30},
+      {"local_date": "2026-10-13", "available_minutes": 30},
+      {"local_date": "2026-10-14", "available_minutes": 30},
+      {"local_date": "2026-10-15", "available_minutes": 30},
+      {"local_date": "2026-10-16", "available_minutes": 30}
+    ],
+    "allocations": [
+      {"task_key": "curves", "local_date": "2026-10-12", "planned_minutes": 30, "order": 1},
+      {"task_key": "hair", "local_date": "2026-10-13", "planned_minutes": 30, "order": 1},
+      {"task_key": "hair", "local_date": "2026-10-14", "planned_minutes": 30, "order": 1},
+      {"task_key": "hair", "local_date": "2026-10-15", "planned_minutes": 30, "order": 1},
+      {"task_key": "review", "local_date": "2026-10-16", "planned_minutes": 30, "order": 1}
+    ],
+    "expected": {"status": "feasible", "available_minutes": 150, "scheduled_minutes": 150}
+  },
+  "command_expectations": {
+    "reject": {"changes_current_plan": false, "increments_domain_revision": false},
+    "confirm_same_request_twice": {"successful_domain_writes": 1, "same_result": true},
+    "same_key_different_payload": {"http_status": 409, "code": "IDEMPOTENCY_CONFLICT"},
+    "old_revision": {"http_status": 409, "code": "REVISION_CONFLICT", "writes": 0},
+    "undo_after_other_write": {"http_status": 409, "code": "REVISION_CONFLICT", "writes": 0},
+    "unknown_mock_scenario": {"code": "MOCK_SCENARIO_NOT_FOUND", "writes": 0}
+  }
+}

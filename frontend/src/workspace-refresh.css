@@ -1,0 +1,54 @@
+/* Operate: a quiet planning desk. Navigation stays visible; each page owns its actions. */
+:root { --canvas: #f5f7fa; --canvas-sunken: #edf1f6; --accent: #3655ca; --accent-hover: #2944b1; --accent-soft: #edf0fc; --accent-line: #d6ddf7; --ink: #263248; --ink-strong: #16243a; --muted: #637087; --line: #e1e6ee; --pgo-nav-active-bg: #e5eafb; --pgo-nav-active-ink: #2d49b7; }
+.app-shell { display: block; }
+.main-shell { min-height: 100vh; }
+.main-shell > .pgo-nav { position: sticky; top: 0; z-index: 20; padding: 14px max(28px, calc((100vw - 1280px) / 2)); min-height: 78px; border-bottom: 1px solid var(--line); background: rgba(250,252,255,.93); backdrop-filter: blur(16px); }
+.main-shell > main { max-width: 1280px; padding: 38px 32px 48px; }
+.workspace-footer { margin-top: auto; padding: 20px 32px; text-align: center; color: var(--muted); font-size: 12px; }
+.day-masthead { align-items: center; margin-bottom: 28px; }
+.day-masthead-title h1 { font-size: 34px; letter-spacing: -.035em; }
+.day-masthead-date { color: var(--muted); font-size: 16px; font-weight: 400; }
+.day-masthead-actions { gap: 12px; }
+.schedule-tools { gap: 10px; }
+.schedule-tools button, .day-masthead-actions > button { min-height: 40px; padding: 8px 16px; }
+.schedule-tools-more { position: relative; }
+.schedule-tools-more > summary { display: flex; align-items: center; min-height: 40px; padding: 8px 12px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.schedule-tools-more > summary::after { content: '⌄'; margin-left: 8px; }
+.schedule-tools-more > div { position: absolute; right: 0; top: calc(100% + 8px); z-index: 15; display: grid; min-width: 220px; gap: 4px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: white; box-shadow: 0 12px 36px #14254214; }
+.schedule-tools-more button { text-align: left; border: 0; background: transparent; }
+.day-agenda-wrap { display: block; margin-top: 30px; }
+.day-content { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr); gap: 30px; }
+.calendar-board { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; }
+.calendar-toolbar { margin-bottom: 20px; }
+.daily-tasks, .fixed-agenda { padding: 22px 24px; background: white; border: 1px solid var(--line); border-radius: 14px; }
+.agenda-empty { padding: 30px 0; color: var(--muted); }
+.time-steps { display: flex; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-top: 28px; }
+.time-steps button { border: 0; background: transparent; color: var(--muted); font-size: 14px; }
+.time-steps button[aria-current='step'] { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+.time-step { margin-top: 20px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; }
+.time-step .step-impact { background: transparent; padding: 8px 0; color: var(--muted); font-size: 12px; }
+.weekly-grid.profile-grid { display: flex; flex-direction: column; gap: 0; }
+.weekly-row.profile-row { display: grid; grid-template-columns: 44px 230px minmax(280px,1fr) auto; grid-template-areas: 'label input windows add'; gap: 20px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 16px 0; }
+.weekly-row .window-pair { align-items: center; }
+.weekly-row .window-item { align-items: flex-end; gap: 10px; }
+.weekly-row .window-item button { margin-bottom: 0; }
+.weekly-row .window-item label { width: 114px; }
+.weekly-row .add-window { font-size: 12px; white-space: nowrap; }
+.form-surface, .preview-surface { padding: 36px 42px; border-radius: 16px; box-shadow: 0 6px 30px #1b2a4405; }
+.task-edit.task-with-cadence { grid-template-columns: minmax(0,1.5fr) 140px minmax(210px,1fr) auto; }
+.context-assistant { position: fixed; right: 18px; top: 92px; bottom: 18px; z-index: 30; width: min(650px,calc(100vw - 36px)); padding: 24px; overflow-y: auto; background: white; border: 1px solid var(--line); border-radius: 18px; box-shadow: -12px 10px 80px #1c2b482e; }
+.context-assistant-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 22px; font-size: 14px; font-weight: 600; }
+.settings-home, .assistant-home { max-width: 1000px; margin: 32px auto; }
+.assistant-home h1 { margin: 0 0 16px; font-size: clamp(28px,3vw,40px); letter-spacing: -.035em; }
+.assistant-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; margin: 36px 0; }
+.assistant-option { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px; border: 1px solid var(--line); border-radius: 16px; text-align: left; }
+.assistant-option strong { font-size: 19px; color: var(--ink-strong); }
+.assistant-option > span:not(.assistant-number):not(.assistant-link) { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.assistant-number { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.assistant-link { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--accent); }
+.settings-options { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+.settings-options button { display: grid; grid-template-columns: 180px 1fr auto; align-items: center; text-align: left; padding: 24px; border-radius: 12px; }
+.settings-options button > span { color: var(--muted); font-size: 13px; }
+@media (max-width:1024px) { .weekly-row.profile-row { grid-template-columns: 44px 1fr; grid-template-areas: 'label input' 'windows windows' 'add add'; gap: 12px; } .task-edit.task-with-cadence { grid-template-columns: 1fr 1fr; } }
+@media (max-width:760px) { .main-shell > .pgo-nav { padding: 10px 18px; } .main-shell > main { padding: 24px 18px; } .day-masthead { align-items: flex-start; } .day-content { grid-template-columns: minmax(0,1fr); } .assistant-options { grid-template-columns: minmax(0,1fr); } .time-step { padding: 20px 16px; } .time-steps { gap: 2px; } .time-steps button { padding: 8px 10px; font-size: 12px; } .form-surface,.preview-surface { padding: 24px 18px; } .settings-options button { grid-template-columns: 1fr auto; gap: 8px; } .settings-options button > span:first-of-type { grid-row: 2; } }
+@media (prefers-reduced-transparency:reduce) { .main-shell > .pgo-nav { background: #fafcff; backdrop-filter: none; } }

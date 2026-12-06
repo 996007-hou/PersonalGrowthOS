@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="tile" x1="28" y1="12" x2="217" y2="254" gradientUnits="userSpaceOnUse"><stop stop-color="#39424d"/><stop offset="1" stop-color="#191f25"/></linearGradient>
+    <linearGradient id="trail" x1="53" y1="109" x2="212" y2="197" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd5a5"/><stop offset=".5" stop-color="#efa66c"/><stop offset="1" stop-color="#bd754c"/></linearGradient>
+    <linearGradient id="fold" x1="89" y1="171" x2="153" y2="228" gradientUnits="userSpaceOnUse"><stop stop-color="#a65d3e"/><stop offset="1" stop-color="#e5a26f"/></linearGradient>
+    <linearGradient id="sun" x1="127" y1="66" x2="155" y2="117" gradientUnits="userSpaceOnUse"><stop stop-color="#ffdfaf"/><stop offset="1" stop-color="#eda36a"/></linearGradient>
+  </defs>
+  <rect x="5" y="5" width="246" height="246" rx="57" fill="url(#tile)" stroke="#49525d" stroke-width="2"/>
+  <path d="M113 112a29 29 0 1 1 55-16z" fill="url(#sun)"/>
+  <path d="M214 58c18 54-21 74-72 95-43 18-64 27-64 46 0 14 14 23 34 26-39 0-70-10-70-35 0-29 38-47 87-67 51-20 78-34 85-65Z" fill="url(#trail)"/>
+  <path d="M109 167c-24 12-31 21-31 32 0 14 14 23 34 26h78c-35-9-69-23-88-34-9-6-5-15 7-24Z" fill="url(#fold)"/>
+</svg>

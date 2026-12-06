@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="tile" x2="0.8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e8f2ff"/></linearGradient>
+    <linearGradient id="water" x1="0.1" y1="0" x2="0.9" y2="1"><stop stop-color="#a9e7ff"/><stop offset="0.42" stop-color="#3b9de4"/><stop offset="1" stop-color="#1966c7"/></linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0.8"><stop stop-color="#b9edff"/><stop offset="0.5" stop-color="#59b6ef"/><stop offset="1" stop-color="#2878d5"/></linearGradient>
+  </defs>
+  <rect x="7" y="7" width="242" height="242" rx="56" fill="url(#tile)" stroke="#d9e8fa" stroke-width="2"/>
+  <path d="M142 42c53 8 83 49 71 92-8 29-30 49-63 57 23-17 30-35 24-53-5-16-24-23-27-42-2-16 7-34-5-54Z" fill="url(#water)"/>
+  <path d="M213 134c-8 53-49 83-92 71-29-8-49-30-57-63 17 23 35 30 53 24 16-5 23-24 42-27 16-2 34 7 54-5Z" fill="url(#ribbon)"/>
+  <path d="M121 205c-53-8-83-49-71-92 8-29 30-49 63-57-23 17-30 35-24 53 5 16 24 23 27 42 2 16-7 34 5 54Z" fill="url(#water)"/>
+  <path d="M50 113c8-34 29-52 63-57 7 10 6 22-2 34-12-6-31-3-61 23Z" fill="#b5eaff" opacity=".85"/>
+  <path d="M151 53c25 12 42 33 45 56" fill="none" stroke="#d7f4ff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+</svg>

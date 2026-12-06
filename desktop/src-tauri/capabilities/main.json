@@ -1,0 +1,6 @@
+{
+  "identifier": "main-local",
+  "description": "The window loads the sidecar's loopback origin, so this local capability intentionally grants no permission. The single custom command is granted at runtime, scoped to this launch's exact origin, via allow-set-close-guard.",
+  "windows": ["main"],
+  "permissions": []
+}
